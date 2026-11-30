@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+:root {
+  --background: #f8fafc; --foreground: #0f172a;
+  --card: #ffffff; --card-foreground: #0f172a;
+  --primary: #2563eb; --primary-foreground: #ffffff;
+  --muted: #f1f5f9; --muted-foreground: #475569;
+  --border: #e2e8f0; --input: #e2e8f0; --ring: #2563eb;
+  --secondary: #f1f5f9; --secondary-foreground: #0f172a;
+  --accent: #e0f2fe; --accent-foreground: #0f172a;
+  --destructive: #ef4444; --radius: 0.75rem;
+  --sidebar: #102653; --brand-cyan: #06b6d4;
+  --success: #22c55e; --warning: #f59e0b; --purple: #8b5cf6;
+}
+.dark {
+  color-scheme: dark;
+  --background: #0f172a; --foreground: #f8fafc;
+  --card: #17233a; --card-foreground: #f8fafc;
+  --primary: #2563eb; --primary-foreground: #ffffff;
+  --muted: #24324b; --muted-foreground: #cbd5e1;
+  --border: #334155; --input: #334155; --ring: #60a5fa;
+  --secondary: #24324b; --secondary-foreground: #f8fafc;
+  --accent: #164e63; --accent-foreground: #f8fafc;
+}
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-sidebar: var(--sidebar);
+  --color-brand-cyan: var(--brand-cyan); --color-success: var(--success);
+  --color-warning: var(--warning); --color-purple: var(--purple);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+body { margin:0; background:var(--background); color:var(--foreground); font-family: Arial, Helvetica, sans-serif; }
+button:not(:disabled) { cursor:pointer; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition-duration:0.01ms !important; animation-duration:0.01ms !important; } }

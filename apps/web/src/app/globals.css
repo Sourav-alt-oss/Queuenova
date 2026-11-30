@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #2563eb;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --accent: #e0f2fe;
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444;
+  --radius: 0.75rem;
+  --sidebar: #102653;
+  --brand-cyan: #06b6d4;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --purple: #8b5cf6;
+}
+.dark {
+  color-scheme: dark;
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #17233a;
+  --card-foreground: #f8fafc;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --muted: #24324b;
+  --muted-foreground: #cbd5e1;
+  --border: #334155;
+  --input: #334155;
+  --ring: #60a5fa;
+  --secondary: #24324b;
+  --secondary-foreground: #f8fafc;
+  --accent: #164e63;
+  --accent-foreground: #f8fafc;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-sidebar: var(--sidebar);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-purple: var(--purple);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Phase 1 dashboard motion: server-rendered content stays visible. */
+html {
+  scroll-behavior: smooth;
+}
+.qn-shell {
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+.qn-sidebar {
+  background-image: radial-gradient(ellipse at 0 0, #1e40af55, transparent 65%);
+}
+.qn-logo {
+  box-shadow: 0 6px 24px #06b6d444;
+}
+.qn-nav,
+.qn-token {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.qn-nav:hover {
+  background-color: #ffffff15;
+}
+.qn-token {
+  animation: qn-enter 280ms ease-out;
+}
+.qn-token:hover {
+  border-color: var(--ring);
+}
+.qn-metric {
+  transition: box-shadow 220ms ease;
+}
+.qn-metric:hover {
+  box-shadow: 0 12px 28px #2563eb20;
+}
+.qn-shell button:not(:disabled) {
+  transition:
+    transform 150ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.qn-shell button:not(:disabled):active {
+  transform: scale(0.97);
+}
+.qn-shell button:focus-visible,
+.qn-shell a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.qn-enter {
+  animation: qn-enter 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.qn-number {
+  animation: qn-number 260ms ease-out both;
+}
+.qn-online {
+  animation: qn-pulse 2s ease-out infinite;
+}
+.qn-called {
+  animation: qn-call 1.7s ease-in-out infinite;
+}
+@keyframes qn-enter {
+  from {
+    translate: 0 9px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes qn-number {
+  from {
+    transform: translateY(5px) scale(0.96);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes qn-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #22c55e33;
+  }
+  65% {
+    box-shadow: 0 0 0 6px #22c55e00;
+  }
+}
+@keyframes qn-call {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #2563eb22;
+  }
+  50% {
+    box-shadow: 0 0 0 3px #2563eb40;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .qn-enter,
+  .qn-number,
+  .qn-online,
+  .qn-called,
+  .qn-token {
+    animation: none !important;
+  }
+  .qn-shell,
+  .qn-shell * {
+    transition: none !important;
+  }
+  .qn-shell button:not(:disabled):active {
+    transform: none;
+  }
+}
